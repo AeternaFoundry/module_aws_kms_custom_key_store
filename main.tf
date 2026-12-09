@@ -12,6 +12,15 @@ resource "aws_kms_custom_key_store" "kms_custom_key_stores" {
   xks_proxy_uri_path                  = each.value.xks_proxy_uri_path
   xks_proxy_vpc_endpoint_service_name = each.value.xks_proxy_vpc_endpoint_service_name
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "xks_proxy_authentication_credential" {
     for_each = each.value.xks_proxy_authentication_credential != null ? [each.value.xks_proxy_authentication_credential] : []
     content {

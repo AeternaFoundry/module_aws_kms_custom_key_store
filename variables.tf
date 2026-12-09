@@ -13,6 +13,10 @@ Optional:
     - xks_proxy_uri_endpoint
     - xks_proxy_uri_path
     - xks_proxy_vpc_endpoint_service_name
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - xks_proxy_authentication_credential (block):
         - access_key_id (required)
         - raw_secret_access_key (required)
@@ -29,6 +33,11 @@ EOT
     xks_proxy_uri_endpoint              = optional(string)
     xks_proxy_uri_path                  = optional(string)
     xks_proxy_vpc_endpoint_service_name = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     xks_proxy_authentication_credential = optional(object({
       access_key_id         = string
       raw_secret_access_key = string
